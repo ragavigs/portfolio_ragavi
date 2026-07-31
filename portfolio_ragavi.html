@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ragavi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEF2F0;
+    --panel: #FFFFFF;
+    --ink: #14181A;
+    --ink-soft: #4A5450;
+    --line: #D3DBD7;
+    --accent: #0D6E68;
+    --accent-soft: #E4F0EE;
+    --flag: #B8860B;
+    --radius: 14px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 760px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Node spine — desktop only, echoes the keypoint-skeleton graphs from the pose-detection work */
+  .spine{
+    position: fixed;
+    left: 40px;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 46px;
+    z-index: 10;
+  }
+  .spine::before{
+    content:"";
+    position:absolute;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    background: var(--line);
+    z-index: -1;
+  }
+  .node{
+    width: 9px; height:9px;
+    border-radius:50%;
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    transition: background .35s ease, border-color .35s ease, transform .35s ease;
+  }
+  .node.active{
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.35);
+  }
+  @media (max-width: 900px){ .spine{ display:none; } }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  header.hero{
+    min-height: 86vh;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background: var(--accent);
+    display:inline-block;
+  }
+  h1.name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(48px, 9vw, 84px);
+    line-height: 1.02;
+    margin: 0 0 22px 0;
+    letter-spacing: -0.02em;
+  }
+  .tagline{
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(20px, 3vw, 26px);
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin: 0 0 30px 0;
+  }
+  .subline{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+  .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border: 1.5px solid transparent;
+    transition: transform .18s ease, background .18s ease;
+  }
+  .btn-solid{ background: var(--ink); color: var(--bg); }
+  .btn-solid:hover{ transform: translateY(-2px); }
+  .btn-outline{ border-color: var(--ink); color: var(--ink); }
+  .btn-outline:hover{ background: var(--ink); color: var(--bg); }
+
+  section{ padding: 100px 0 40px; scroll-margin-top: 40px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom: 34px;
+  }
+  .section-head .num{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .section-head h2{
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .about p{ font-size: 17px; color: var(--ink-soft); max-width: 620px; }
+  .about strong{ color: var(--ink); font-weight: 600; }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 30px 26px;
+    margin-bottom: 22px;
+  }
+  .card-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .card h3{
+    font-family: var(--display);
+    font-size: 20px;
+    margin: 0;
+  }
+  .tag{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .card p{ color: var(--ink-soft); margin: 0 0 16px; font-size: 15.5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .xp-item{
+    display:flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .xp-item:last-child{ border-bottom:none; }
+  .xp-mark{
+    width: 8px; height: 8px; border-radius:50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink:0;
+  }
+  .xp-role{ font-weight:600; font-family: var(--display); font-size:17px; }
+  .xp-org{ color: var(--ink-soft); font-size: 14.5px; }
+  .edit-flag{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--flag);
+  }
+
+  .resume-card{
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: var(--radius);
+    padding: 36px 34px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .resume-card h3{ font-family: var(--display); margin:0 0 6px; font-size:22px; }
+  .resume-card p{ margin:0; color: #B9C3BF; font-size:14.5px; }
+  .btn-light{ background: var(--bg); color: var(--ink); }
+  .btn-light:hover{ transform: translateY(-2px); }
+
+  footer{
+    padding: 70px 0 60px;
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .links{ display:flex; gap:18px; font-family: var(--mono); font-size: 14px; }
+  footer .links a{ text-decoration: underline; text-underline-offset: 3px; color: var(--ink-soft); }
+  footer .links a:hover{ color: var(--ink); }
+  footer .foot-note{ font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<nav class="spine" aria-hidden="true">
+  <span class="node" data-for="hero"></span>
+  <span class="node" data-for="about"></span>
+  <span class="node" data-for="projects"></span>
+  <span class="node" data-for="experience"></span>
+  <span class="node" data-for="resume"></span>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero" id="hero">
+    <div class="eyebrow"><span class="dot"></span>Portfolio — B.Tech CSE, VIT Chennai</div>
+    <h1 class="name">Ragavi</h1>
+    <p class="tagline">I build systems that see, and interfaces people actually want to use.</p>
+    <p class="subline">Computer vision research · UX design · Class of 2028</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#projects">View projects</a>
+      <a class="btn btn-outline" href="#resume">Resume</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="about">
+      <p>Third-year <strong>CS student at VIT Chennai</strong>, working at the point where computer
+      vision research meets interface design. <strong>Technical Design Lead</strong> at the Vitsion
+      Moviemakers Club, <strong>Google UX Design Certified</strong>, with internships spanning
+      UI/UX and machine learning. Currently building out two research papers alongside coursework.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="num">02</span><h2>Projects</h2></div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>PoseGuard — GA-PQNet</h3>
+        <span class="tag">Research — in progress</span>
+      </div>
+      <p>A real-time yoga pose detection and correction system. Built on a literature survey of
+      27 papers (2021–2025) across yoga pose recognition, fitness posture correction, and 3D human
+      pose estimation, sourced from IEEE, Springer, and ScienceDirect. The pipeline combines
+      pose detection with biomechanical feature extraction to flag and correct form in real time.</p>
+      <div class="chips">
+        <span class="chip">YOLO11</span>
+        <span class="chip">RTMPose</span>
+        <span class="chip">Biomechanical features</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Multi-Plant Disease Detection — SE-ResCNN</h3>
+        <span class="tag">Research — in revision</span>
+      </div>
+      <p>A stacked-ensemble CNN for multi-plant disease detection on the PlantVillage dataset,
+      developed under professor oversight and benchmarked against MobileNetV2, DenseNet121,
+      Xception, and InceptionV3. The paper is through multiple full revisions, with a structured
+      methodology and results section citing 70 references from 2016–2024.</p>
+      <div class="chips">
+        <span class="chip">PlantVillage</span>
+        <span class="chip">SE-ResCNN</span>
+        <span class="chip">MobileNetV2</span>
+        <span class="chip">DenseNet121</span>
+        <span class="chip">Xception</span>
+        <span class="chip">InceptionV3</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>College Laundry Booking &amp; Machine Maintenance System</h3>
+        <span class="tag">Systems design — coursework</span>
+      </div>
+      <p>A full Software Requirements Specification for a campus laundry booking and machine
+      maintenance system, covering functional requirements, workflows, and edge cases for a
+      third-year systems design submission.</p>
+      <div class="chips">
+        <span class="chip">SRS</span>
+        <span class="chip">Systems design</span>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><span class="num">03</span><h2>Experience</h2></div>
+
+    <div class="xp-item">
+      <span class="xp-mark"></span>
+      <div>
+        <div class="xp-role">Technical Design Lead</div>
+        <div class="xp-org">Vitsion Moviemakers Club</div>
+      </div>
+    </div>
+    <div class="xp-item">
+      <span class="xp-mark"></span>
+      <div>
+        <div class="xp-role">UI/UX Design Intern <span class="edit-flag">— VitaData Solutions</span></div>
+        <div class="xp-org">Google UX Design Certified</div>
+      </div>
+    </div>
+    <div class="xp-item">
+      <span class="xp-mark"></span>
+      <div>
+        <div class="xp-role">Machine Learning Intern <span class="edit-flag">— Wikpolt Softwares</span></div>
+        <div class="xp-org">Applied ML / model development</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="section-head"><span class="num">04</span><h2>Résumé</h2></div>
+    <div class="resume-card">
+      <div>
+        <h3>One-page resume</h3>
+        <p>CGPA 8.89 · Two internships · Seven projects</p>
+      </div>
+      <a class="btn btn-light" href="https://drive.google.com/file/d/1q4T6OW03C7UG0mYHs-63K3nzj_FOCEwR/view?usp=sharing" download>Download PDF</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="https://github.com/ragavigs" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ragavi-g-s-934692346/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-note">Chennai, India</div>
+  </footer>
+
+</div>
+
+<script>
+  const nodes = document.querySelectorAll('.node');
+  const sections = Array.from(nodes).map(n => document.getElementById(n.dataset.for));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const idx = sections.indexOf(entry.target);
+      if (entry.isIntersecting && idx !== -1){
+        nodes.forEach(n => n.classList.remove('active'));
+        nodes[idx].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  sections.forEach(s => s && io.observe(s));
+</script>
+
+</body>
+</html>
